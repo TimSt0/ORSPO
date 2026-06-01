@@ -3,9 +3,15 @@
 
 int main(int argc, char *argv[])
 {
+  if (argc == 1) {
+        printf("No numbers provided\n");
+        return 0;
+  }
   int sum = 0;
 
-  // Enter your code
+  for (int i = 1; i < argc; i++){
+    sum += atoi(argv[i]);
+  }
 
   printf("%d\n", sum);
   return 0;

@@ -2,7 +2,9 @@
 
 double my_function(int x)
 {
-  // Enter your code
+	double kr = (x * x) + (5 * x) + 6;
+	double nz = 1 + x + (x * x);
+	return kr/nz;
 }
 
 int main(void)

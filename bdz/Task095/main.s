@@ -2,24 +2,20 @@
 .global _start
 
 _start:
-    # Кладём два числа на стек
     mov $10, %rax
-    push %rax            
-    mov $32, %rax
-    push %rax           
+    push %rax          
+    mov $2, %rax
+    push %rax          
 
-    # Читаем числа с помощью адресации, не меняем rsp
-    mov (%rsp), %rbx      
-    mov 8(%rsp), %rcx     
+    pop %rax           
 
-    # Складываем
-    add %rcx, %rbx        
+    mov (%rsp), %rbx   
 
-    # Чистим стек
-    add $16, %rsp         
+    sub %rax, %rbx    
 
-    # Выход с кодом = rbx
-    mov $60, %rax        
-    mov %rbx, %rdi        
+    add $8, %rsp
+    
+    mov $60, %rax
+    mov %rbx, %rdi
     syscall
     
